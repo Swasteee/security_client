@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-[#0f172a] text-white;
+        /* Solid sophisticated dark blue/gray instead of loud gradient */
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        min-height: 100vh;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+
+    /* Minimalistic Card */
+    .glass-card {
+        background: rgba(30, 41, 59, 0.7);
+        /* Lighter, cleaner background */
+        backdrop-filter: blur(12px);
+        @apply border border-white/5 rounded-xl;
+        /* Reduced radius for professional look */
+        /* Removed heavy shadow for flat/clean look */
+    }
+
+    /* Premium Button - Simplified */
+    .btn-premium {
+        @apply px-6 py-3 bg-primary-600 text-white rounded-lg font-medium transition-all duration-200 hover:bg-primary-500 active:scale-95;
+    }
+
+    /* Input field refinement */
+    .input-field {
+        @apply w-full px-4 py-3 bg-[#1e293b] border border-slate-700 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500/30 focus:border-primary-500 transition-all duration-200;
+    }
+
+    /* Stats Card */
+    .stat-card {
+        @apply glass-card p-6 flex flex-col justify-between relative overflow-hidden transition-all duration-300 hover:bg-white/5;
+    }
+
+    .stat-card-icon {
+        @apply absolute -right-4 -bottom-4 text-8xl opacity-[0.02] text-white;
+    }
+
+    /* Card */
+    .card {
+        @apply bg-slate-800/50 border border-slate-700/50 rounded-xl p-6;
+    }
+
+    /* Gradient text - Made subtler */
+    .gradient-text {
+        @apply text-white font-bold;
+        /* Removed gradient for better readability and professionalism */
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 40px rgba(14, 165, 233, 0.8);
+    }
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
